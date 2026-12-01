@@ -4,12 +4,17 @@ import { Task } from '../types/Task'
 interface TodoRowProps{
     item: Task
     onToggle: (id: number) => void
+    onRemove: (id: number) => void
 }
 
-export default function Row({item, onToggle}: TodoRowProps) {
+export default function Row({item, onToggle, onRemove}: TodoRowProps) {
     return (
         <View style={styles.todoRow}>
-            <Pressable onPress={() => onToggle(item.id)} style={styles.todoRow}>
+            <Pressable 
+            onPress={() => onToggle(item.id)} 
+            onLongPress={() => onRemove(item.id)}
+            style={styles.todoRow}>
+
             <Text style={[styles.todoText, item.completed === 1 && styles.completedText]}>{item.text}</Text>
             </Pressable>
         </View>
